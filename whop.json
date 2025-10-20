@@ -1,0 +1,104 @@
+{
+  "name": "Fraud Shield Verifier",
+  "description": "Protect your revenue from fraudulent purchases and bot activity. Cuts fraudulent refunds by 60% with real-time detection.",
+  "version": "1.0.0",
+  "author": "Fraud Shield Team",
+  "homepage": "https://fraud-shield-verifier.com",
+  "icon": "https://fraud-shield-verifier.com/icon.png",
+  "categories": ["security", "analytics", "automation"],
+  "pricing": {
+    "model": "subscription",
+    "tiers": [
+      {
+        "name": "Starter",
+        "price": 29,
+        "currency": "USD",
+        "interval": "month",
+        "features": [
+          "Up to 1,000 purchases/month",
+          "Basic fraud detection",
+          "Email alerts",
+          "7-day data retention"
+        ]
+      },
+      {
+        "name": "Professional",
+        "price": 79,
+        "currency": "USD",
+        "interval": "month",
+        "features": [
+          "Up to 10,000 purchases/month",
+          "Advanced fraud detection",
+          "Discord & Slack alerts",
+          "30-day data retention",
+          "Custom detection rules"
+        ]
+      },
+      {
+        "name": "Enterprise",
+        "price": 199,
+        "currency": "USD",
+        "interval": "month",
+        "features": [
+          "Unlimited purchases",
+          "All fraud detection features",
+          "Priority support",
+          "90-day data retention",
+          "API access",
+          "Custom integrations"
+        ]
+      }
+    ]
+  },
+  "scopes": [
+    "read:payments",
+    "read:users",
+    "write:users",
+    "write:payments",
+    "read:memberships"
+  ],
+  "webhooks": [
+    "payment.created",
+    "payment.succeeded",
+    "payment.failed",
+    "membership.created",
+    "membership.deleted"
+  ],
+  "settings": [
+    {
+      "key": "max_purchases_per_ip",
+      "name": "Max Purchases per IP",
+      "description": "Maximum number of purchases allowed from the same IP address",
+      "type": "number",
+      "default": 3
+    },
+    {
+      "key": "bot_detection_threshold",
+      "name": "Bot Detection Threshold",
+      "description": "Confidence threshold for bot detection (0.0 - 1.0)",
+      "type": "number",
+      "default": 0.7
+    },
+    {
+      "key": "auto_block_enabled",
+      "name": "Auto-block Fraudulent Users",
+      "description": "Automatically block users detected as fraudulent",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "notification_email",
+      "name": "Notification Email",
+      "description": "Email address for fraud alerts",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "key": "discord_webhook",
+      "name": "Discord Webhook URL",
+      "description": "Discord webhook for real-time alerts",
+      "type": "string",
+      "default": ""
+    }
+  ]
+}
